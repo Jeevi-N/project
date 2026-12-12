@@ -195,28 +195,78 @@
 //   }
 // }
 // export default App;
-import{BrowserRouter,Router,Route,Link}from"react-router-dom";
-import Home from "./components/Home";
-import About from"./components/About";
-import Contact from"./components/<Contact";
-import Login from"./components/Login";
-function App(){
-  return(
-    <BrowserRouter>
-    <nav>
-      <Link to="/">Home</Link>|
-      <Link to="/about">About</Link>|
-      <link to="/contact"></link>|
-      <link to="/login">Login</link>|
-       </nav>
-       <routes>
-        <route path="/"element={<home/>}/>
-        <route path="/about"element={<about/>}/>
-        <route path="/contact"element={<contact/>}/>
-        <route path="/login"element={<login/>}/>
+// import{BrowserRouter,Router,Route,Link}from"react-router-dom";
+// import Home from "./components/Home";
+// import About from"./components/About";
+// import Contact from"./components/<Contact";
+// import Login from"./components/Login";
+// function App(){
+//   return(
+//     <BrowserRouter>
+//     <nav>
+//       <Link to="/">Home</Link>|
+//       <Link to="/about">About</Link>|
+//       <link to="/contact"></link>|
+//       <link to="/login">Login</link>|
+//        </nav>
+//        <routes>
+//         <route path="/"element={<home/>}/>
+//         <route path="/about"element={<about/>}/>
+//         <route path="/contact"element={<contact/>}/>
+//         <route path="/login"element={<login/>}/>
 
-       </routes>
-       </BrowserRouter>
+//        </routes>
+//        </BrowserRouter>
+//   );
+// }
+// export default App;
+
+
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+
+import Dashboard from "./components/Dashboard";
+import Events from "./components/Events";
+import Notices from "./components/Notices";
+import Profile from "./components/Profile";
+import Register from "./components/Register";
+import Login from "./components/Login";
+import StudentSupport from "./components/StudentSupport";
+
+import "./App.css";
+
+function App() {
+  return (
+    <BrowserRouter>
+      <div className="app">
+        <nav className="navbar">
+          <h2>Campus Connect</h2>
+
+          <div className="nav-links">
+            <Link to="/">Dashboard</Link>
+            <Link to="/events">Events</Link>
+            <Link to="/notices">Notices</Link>
+            <Link to="/profile">Profile</Link>
+            <Link to="/login">Login</Link>
+            <Link to="/register">Register</Link>
+            <Link to="/support">Support</Link>
+          </div>
+        </nav>
+
+        <Routes>
+          <Route path="/" element={<Dashboard />} />
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/events" element={<Events />} />
+          <Route path="/notices" element={<Notices />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/support" element={<StudentSupport />} />
+        </Routes>
+      </div>
+    </BrowserRouter>
   );
 }
+
 export default App;
+
+

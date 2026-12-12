@@ -21,31 +21,126 @@
 // app.listen(process.env.PORT,()=>{
 //     console.log("Server running on port 5000");
 // });
+// const express = require("express");
+// const cors = require("cors");
+// require("dotenv").config();
+// const connectDB = require("./config/db");
+// const app = express();
+
+// app.use(cors());
+// app.use(express.json());
+
+// // student Routes
+// app.use("/api/students", require("./routes/studentRoutes"));
+
+// //Home Route
+// app.get("/", (req, res) => {
+//   res.send("Student CRUD Backend Running");
+// });
+
+// //start server after DB connection
+// const startServer = async () => {
+//   await connectDB();
+
+//   app.listen(process.env.PORT || 5000, () => {
+//     console.log("Server running on port 5000");
+//   });
+// };
+
+// startServer();
+
+
 const express = require("express");
 const cors = require("cors");
+const bcrypt = require("bcryptjs");
 require("dotenv").config();
+
 const connectDB = require("./config/db");
+const Student = require("./models/Student");
+
 const app = express();
 
+// Middleware
 app.use(cors());
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
-// student Routes
+// Existing Register API
 app.use("/api/students", require("./routes/studentRoutes"));
 
-//Home Route
+// Home API
 app.get("/", (req, res) => {
-  res.send("Student CRUD Backend Running");
+  res.send("Campus Connect Backend Running Successfully!");
 });
 
-//start server after DB connection
-const startServer = async () => {
-  await connectDB();
+// Student Login API
+app.post("/api/students/login", async (req, res) => {
+  try {
+    const { email, password } = req.body;
 
-  app.listen(process.env.PORT || 5000, () => {
-    console.log("Server running on port 5000");
-  });
+    if (!email || !password) {
+      return res.status(400).json({
+        message: "Email and password are required"
+      });
+    }
+
+    const student = await Student.findOne({
+      email: email.trim().toLowerCase()
+    });
+
+    if (!student) {
+      return res.status(401).json({
+        message: "Student not found"
+      });
+    }
+
+    const isMatch = await bcrypt.compare(
+      password,
+      student.password
+    );
+
+    if (!isMatch) {
+      return res.status(401).json({
+        message: "Incorrect password"
+      });
+    }
+
+    return res.status(200).json({
+      message: "Login successful",
+      student: {
+        id: student._id,
+        name: student.name,
+        email: student.email,
+        registerNumber: student.registerNumber,
+        department: student.department,
+        year: student.year
+      }
+    });
+
+  } catch (error) {
+    console.error("Login Error:", error);
+
+    return res.status(500).json({
+      message: "Login failed"
+    });
+  }
+});
+
+// Start Server
+const PORT = process.env.PORT || 5000;
+
+const startServer = async () => {
+  try {
+    await connectDB();
+
+    app.listen(PORT, () => {
+      console.log("MongoDB Connected Successfully");
+      console.log(`Server running on port ${PORT}`);
+    });
+
+  } catch (error) {
+    console.error("Server Error:", error);
+  }
 };
 
 startServer();
-     
